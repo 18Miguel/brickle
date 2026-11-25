@@ -1,0 +1,8 @@
+{
+  "extends": ["../../.oxlintrc.json"],
+  "plugins": ["nextjs", "typescript"],
+  "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts"],
+  "env": {
+    "builtin": true
+  }
+}

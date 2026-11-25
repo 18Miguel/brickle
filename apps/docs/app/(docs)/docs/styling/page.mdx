@@ -1,0 +1,47 @@
+export const metadata = { title: 'Styling' }
+
+# Styling
+
+Style Brickle components like the element they render, with Tailwind, CSS modules or plain CSS.
+
+## Class names and attributes
+
+Every component forwards `className`, `style` and any other attribute to its element.
+
+```tsx
+<Button className="rounded-lg bg-zinc-900 px-4 py-2 text-white">Save</Button>
+```
+
+## Styling hooks
+
+Components set data attributes for their state, such as `data-side` on a Drawer or `data-copied` on a copy button. Each page lists them, with their values, in its API reference.
+
+```tsx
+<Drawer id="menu" className="data-[side=left]:rounded-r-xl">
+  …
+</Drawer>
+```
+
+```css
+.drawer[data-side='left'] {
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+```
+
+## Themes
+
+Some components ship an opt-in stylesheet that styles their hooks for you. Nothing loads until you import it.
+
+```tsx
+import 'brickle/code-block/themes/github.css'
+```
+
+## Behavioural CSS
+
+The little CSS Brickle ships lives in the `brickle-theme` and `brickle-utilities` cascade layers, and every class carries a `brickle:` prefix. It never touches your class names, and you override it like any other style.
+
+Ignore the `data-brickle` attribute on rendered elements. It is internal, not a styling hook.
+
+## What stays yours
+
+Brickle handles semantics, focus and keyboard. The visual side of accessibility is yours: colour contrast, target sizes and a `:focus-visible` style on every interactive element.

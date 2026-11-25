@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+  - apps/*
+
+overrides:
+  rollup: npm:@rollup/wasm-node
+
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  msw: true
+  sharp: false
+  unrs-resolver: false
+
+permissions:
+  tsdown:
+    skills: true

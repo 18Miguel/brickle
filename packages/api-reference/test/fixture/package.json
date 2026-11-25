@@ -1,0 +1,16 @@
+{
+  "name": "fixture",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./panel": {
+      "source": "./lib/components/panel/index.ts",
+      "default": "./dist/components/panel/index.js"
+    },
+    "./use-toggle": {
+      "source": "./lib/hooks/use-toggle/index.ts",
+      "default": "./dist/hooks/use-toggle/index.js"
+    },
+    "./themes/*": "./themes/*"
+  }
+}

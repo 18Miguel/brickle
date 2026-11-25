@@ -1,0 +1,31 @@
+export const metadata = { title: 'useMediaQuery' }
+
+# useMediaQuery
+
+Whether the page matches a CSS media query, kept up to date as the window changes.
+
+<Example name="hooks/use-media-query" />
+
+## Usage
+
+```tsx
+'use client'
+
+import { useMediaQuery } from 'brickle/use-media-query'
+
+const isWide = useMediaQuery('(min-width: 768px)')
+```
+
+Reach for CSS first. Use this hook only when the answer changes what you render or what your code does, not how something looks.
+
+## API reference
+
+<ApiReference entry="use-media-query" />
+
+## Server rendering
+
+The server cannot see the window, so it renders with `false`. Pass a second argument to choose another value. The hook switches to the real answer right after hydration, without a hydration mismatch.
+
+```tsx
+const isWide = useMediaQuery('(min-width: 768px)', true)
+```

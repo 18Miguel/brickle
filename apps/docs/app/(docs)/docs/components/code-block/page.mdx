@@ -1,0 +1,69 @@
+export const metadata = { title: 'Code Block' }
+
+# Code Block
+
+Code split into lines and tokens, ready for your colours. No highlighter to install, and no JavaScript in the browser.
+
+<Example name="components/code-block" />
+
+## Usage
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockCopy,
+  CodeBlockHeader
+} from 'brickle/code-block'
+
+<CodeBlock>
+  <CodeBlockHeader>
+    brick.ts <CodeBlockCopy>Copy</CodeBlockCopy>
+  </CodeBlockHeader>
+  <CodeBlockContent code={source} language="tsx" highlightLines={[3]} />
+</CodeBlock>
+```
+
+Long lines scroll sideways. Everything but `CodeBlockCopy` works in Server Components.
+
+## API reference
+
+<ApiReference entry="code-block" />
+
+## Copying
+
+`CodeBlockCopy` copies the code of the `CodeBlock` it sits in, so it can go in the header or anywhere else in the figure. Pass `value` to copy something else, such as a command without its `$` prompt.
+
+After a copy the button carries `data-copied` for a moment.
+
+## Themes
+
+Every token carries a `data-token` attribute, so colouring code is a few lines of CSS. Brickle ships two themes to start from: they colour the tokens and style the `data-line` and `data-highlighted` hooks. Import one and every Code Block on the page uses it:
+
+```tsx
+import 'brickle/code-block/themes/github.css'
+```
+
+<Table
+  headings={['Theme', 'Import']}
+  rows={[
+    ['Brickle', '`brickle/code-block/themes/brickle.css`'],
+    ['GitHub', '`brickle/code-block/themes/github.css`']
+  ]}
+/>
+
+Themes only colour tokens, and follow the page's light or dark `color-scheme`. Backgrounds, spacing and highlighted lines stay yours. Their selectors carry no specificity, so any CSS of your own wins. To write your own theme, give each `data-token` value a colour:
+
+```css
+.code [data-token='keyword'] {
+  color: rebeccapurple;
+}
+```
+
+## Accessibility
+
+- `CodeBlock` is a `<figure>` and `CodeBlockHeader` its `<figcaption>`, so the filename names the code for screen readers. Leave the header out when there is nothing to name.
+- The `<pre>` that `CodeBlockContent` renders is a tab stop, so keyboard users can scroll long lines.
+- After a copy, screen readers hear `copiedLabel` ("Copied" unless you change it). Set it in the page's language.
+- An icon-only `CodeBlockCopy` needs an `aria-label`, such as `aria-label="Copy code"`.
+- `highlightLines` and line numbers are visual only. When a highlighted line matters, say so in the text around the block.

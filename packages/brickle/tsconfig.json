@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // Language and environment
+    "target": "esnext",
+    "lib": ["ESNext", "DOM"],
+    "jsx": "react-jsx",
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "@lib/*": ["./lib/*"],
+      "@shared/*": ["./shared/*"],
+      "@test/*": ["./test/*"],
+      "@tools/*": ["./tools/*"]
+    },
+
+    // Modules
+    "module": "preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+
+    // Declaration output
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "allowArbitraryExtensions": true
+  },
+  "include": ["lib", "shared", "test", "tools", "vitest.setup.ts"]
+}

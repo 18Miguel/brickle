@@ -1,0 +1,30 @@
+:where([data-line]) {
+  padding-inline: 1rem;
+  tab-size: 2;
+}
+:where([data-highlighted]) {
+  background: light-dark(oklch(0.46 0.0778 65.5 / 0.12), oklch(0.73 0.058 66.7 / 0.12));
+  box-shadow: inset 2px 0 light-dark(oklch(0.46 0.0778 65.5), oklch(0.73 0.058 66.7));
+}
+:where([data-token='comment']) {
+  color: light-dark(oklch(0.55 0.02 65), oklch(0.68 0.02 65));
+  font-style: italic;
+}
+:where([data-token='keyword']) {
+  color: light-dark(oklch(0.5 0.17 305), oklch(0.8 0.1 305));
+}
+:where([data-token='string']) {
+  color: light-dark(oklch(0.5 0.1 160), oklch(0.8 0.1 160));
+}
+:where([data-token='number'], [data-token='literal']) {
+  color: light-dark(oklch(0.55 0.13 55), oklch(0.8 0.11 60));
+}
+:where([data-token='function'], [data-token='variable']) {
+  color: light-dark(oklch(0.5 0.13 250), oklch(0.78 0.1 250));
+}
+:where([data-token='tag']) {
+  color: light-dark(oklch(0.5 0.15 25), oklch(0.78 0.12 25));
+}
+:where([data-token='attribute'], [data-token='property']) {
+  color: light-dark(oklch(0.5 0.1 200), oklch(0.8 0.09 200));
+}

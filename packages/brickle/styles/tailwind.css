@@ -1,0 +1,6 @@
+@layer brickle-theme, brickle-utilities;
+
+@import 'tailwindcss/theme.css' layer(brickle-theme) prefix(brickle);
+@import 'tailwindcss/utilities.css' layer(brickle-utilities) prefix(brickle) source(none);
+
+@source "../lib";

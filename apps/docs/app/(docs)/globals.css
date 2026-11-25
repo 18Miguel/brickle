@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme='auto'], [data-theme='auto'] *) {
+      @slot;
+    }
+  }
+}
+
+:root,
+html[data-theme='auto'] {
+  color-scheme: light dark;
+}
+html[data-theme='light'] {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  --base-100: light-dark(oklch(0.9582 0.0152 90.2357), oklch(0.2747 0.0139 57.6523));
+  --base-200: light-dark(oklch(0.9239 0.019 83.0636), oklch(0.2939 0.0125 62.1298));
+  --base-300: light-dark(oklch(0.8606 0.0321 84.5881), oklch(0.3795 0.0181 57.128));
+  --base-content: light-dark(oklch(0.356 0.0225 64.3434), oklch(0.9239 0.019 83.0636));
+
+  --primary: light-dark(oklch(0.46 0.0778 65.5444), oklch(0.7264 0.0581 66.6967));
+  --primary-content: light-dark(oklch(1 0 0), oklch(0.2147 0.0139 57.6523));
+
+  --secondary: light-dark(oklch(0.8846 0.0302 85.5655), oklch(0.3795 0.0181 57.128));
+  --secondary-content: light-dark(oklch(0.3763 0.03 64.9288), oklch(0.9239 0.019 83.0636));
+
+  --accent: light-dark(oklch(0.8348 0.0426 88.8064), oklch(0.4186 0.0281 56.3404));
+  --accent-content: light-dark(oklch(0.336 0.0225 64.3434), oklch(0.9389 0.019 83.0636));
+
+  --neutral: light-dark(oklch(0.356 0.0225 64.3434), oklch(0.3795 0.0181 57.128));
+  --neutral-content: light-dark(oklch(0.9582 0.0152 90.2357), oklch(0.9239 0.019 83.0636));
+
+  --info: light-dark(oklch(0.455 0.075 235), oklch(0.72 0.07 235));
+  --info-content: light-dark(oklch(1 0 0), oklch(0.2147 0.0139 57.6523));
+
+  --success: light-dark(oklch(0.445 0.09 145), oklch(0.72 0.085 145));
+  --success-content: light-dark(oklch(1 0 0), oklch(0.2147 0.0139 57.6523));
+
+  --warning: light-dark(oklch(0.46 0.08 75), oklch(0.78 0.1 80));
+  --warning-content: light-dark(oklch(1 0 0), oklch(0.2147 0.0139 57.6523));
+
+  --error: light-dark(oklch(0.475 0.1438 32.9149), oklch(0.74 0.13 33));
+  --error-content: light-dark(oklch(1 0 0), oklch(0.2147 0.0139 57.6523));
+}
+
+@theme inline {
+  /* FONTS */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* COLORS */
+  --color-base-100: var(--base-100);
+  --color-base-200: var(--base-200);
+  --color-base-300: var(--base-300);
+  --color-base-content: var(--base-content);
+
+  --color-primary: var(--primary);
+  --color-primary-content: var(--primary-content);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-content: var(--secondary-content);
+
+  --color-accent: var(--accent);
+  --color-accent-content: var(--accent-content);
+
+  --color-neutral: var(--neutral);
+  --color-neutral-content: var(--neutral-content);
+
+  --color-info: var(--info);
+  --color-info-content: var(--info-content);
+
+  --color-success: var(--success);
+  --color-success-content: var(--success-content);
+
+  --color-warning: var(--warning);
+  --color-warning-content: var(--warning-content);
+
+  --color-error: var(--error);
+  --color-error-content: var(--error-content);
+
+  /* ANIMATIONS */
+  --animate-lay: lay 340ms cubic-bezier(0.25, 1.35, 0.5, 1) both;
+  @keyframes lay {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+      scale: 0.96;
+    }
+  }
+
+  --animate-surface: surface linear both;
+  @keyframes surface {
+    from {
+      background-color: transparent;
+      backdrop-filter: blur(0);
+    }
+  }
+
+  --animate-drift: drift 14s ease-in-out infinite;
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    33% {
+      transform: translate(-30cqw, 20cqh);
+    }
+    66% {
+      transform: translate(10cqw, -25cqh);
+    }
+  }
+}
+
+@utility timeline-* {
+  animation-timeline: scroll(--value('root', 'nearest', 'self'));
+}
+
+@utility range-* {
+  animation-range: 0 --spacing(--value(integer));
+  animation-range: --value([*]);
+}
+
+body {
+  background: var(--base-100);
+  color: var(--base-content);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

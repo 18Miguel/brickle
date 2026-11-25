@@ -1,0 +1,92 @@
+export const metadata = { title: 'Drawer' }
+
+# Drawer
+
+A modal panel that slides in from any edge of the screen, built on the native `<dialog>`.
+
+<Example name="components/drawer" />
+
+## Usage
+
+```tsx
+import { Drawer, DrawerClose, DrawerHandle, DrawerTrigger } from 'brickle/drawer'
+
+const DRAWER_ID = 'settings'
+
+<DrawerTrigger commandfor={DRAWER_ID}>Open settings</DrawerTrigger>
+
+<Drawer id={DRAWER_ID} side="right" aria-labelledby="settings-title">
+  <DrawerHandle />
+  <h2 id="settings-title">Settings</h2>
+  {/* your content */}
+  <DrawerClose commandfor={DRAWER_ID}>Done</DrawerClose>
+</Drawer>
+```
+
+`DrawerTrigger` and `DrawerClose` point at the Drawer through its `id`, using the browser's Invoker Commands API. No state, no handlers.
+
+## API reference
+
+<ApiReference entry="drawer" />
+
+## Closing the drawer
+
+`closedby` decides which user actions close the Drawer:
+
+<Table
+  headings={[
+    'Value',
+    'Click outside',
+    'Escape and back gesture',
+    'Drag the handle'
+  ]}
+  rows={[
+    ['`"any"`', 'Yes', 'Yes', 'Yes'],
+    ['`"closerequest"`', 'No',' Yes', 'Yes'],
+    ['`"none"`', 'No', 'No', 'No']
+  ]}
+/>
+
+A `DrawerClose` always closes it.
+
+### Alert drawers
+
+Brickle never turns a Drawer into an alert dialog on its own, not even with `closedby="none"`. That value only says how the drawer can be closed, not how urgent it is. A menu or a form you can't dismiss by accident is still a plain dialog, and screen readers would announce it wrongly as an alert.
+
+When a drawer really interrupts the user to confirm something urgent, say so with `role="alertdialog"`, and usually `closedby="none"` too. Point `aria-describedby` at the message, so screen readers read it as the drawer opens:
+
+```tsx
+<Drawer
+  id="delete-wall"
+  role="alertdialog"
+  closedby="none"
+  aria-labelledby="delete-wall-title"
+  aria-describedby="delete-wall-description"
+>
+  <h2 id="delete-wall-title">Delete this wall?</h2>
+  <p id="delete-wall-description">Its 312 bricks can't be brought back.</p>
+  …
+</Drawer>
+```
+
+## Styling by side
+
+The Drawer sets `data-side`, so one set of classes can adapt to every edge.
+
+```tsx
+<Drawer
+  id="menu"
+  side="left"
+  className="data-[side=bottom]:rounded-t-xl data-[side=left]:rounded-r-xl"
+>
+  …
+</Drawer>
+```
+
+## Accessibility
+
+- Name every Drawer, usually with `aria-labelledby` pointing at its heading, so screen readers say what opened.
+- The Drawer is a modal `<dialog>`. The browser traps focus inside it, makes the rest of the page inert and returns focus to the trigger on close.
+- While closed, the browser hides it, so its content stays out of the accessibility tree even before JavaScript loads.
+- `DrawerTrigger` sets `aria-haspopup="dialog"` and points `aria-controls` at its Drawer.
+- `DrawerHandle` is a pointer enhancement and is hidden from assistive technology. Always include a `DrawerClose` so keyboard and screen reader users can close the drawer without Escape.

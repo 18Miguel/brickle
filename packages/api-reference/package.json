@@ -1,0 +1,24 @@
+{
+  "name": "@brickle/api-reference",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "generate-api-reference": "./bin/generate-api-reference.ts"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "typescript": "7.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "vitest": "5.1.2"
+  }
+}

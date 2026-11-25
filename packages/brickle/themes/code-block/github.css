@@ -1,0 +1,32 @@
+:where([data-line]) {
+  padding-inline: 1rem;
+  tab-size: 2;
+}
+:where([data-highlighted]) {
+  background: light-dark(#fff8c5, #bb800926);
+  box-shadow: inset 2px 0 light-dark(#9a6700, #d29922);
+}
+:where([data-token='comment']) {
+  color: light-dark(#59636e, #9198a1);
+}
+:where([data-token='keyword']) {
+  color: light-dark(#cf222e, #ff7b72);
+}
+:where([data-token='string']) {
+  color: light-dark(#0a3069, #a5d6ff);
+}
+:where([data-token='number'], [data-token='literal']) {
+  color: light-dark(#0550ae, #79c0ff);
+}
+:where([data-token='function']) {
+  color: light-dark(#8250df, #d2a8ff);
+}
+:where([data-token='variable']) {
+  color: light-dark(#953800, #ffa657);
+}
+:where([data-token='tag']) {
+  color: light-dark(#116329, #7ee787);
+}
+:where([data-token='attribute'], [data-token='property']) {
+  color: light-dark(#0550ae, #79c0ff);
+}

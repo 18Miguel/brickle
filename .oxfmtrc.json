@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "none",
+  "ignorePatterns": [".claude/**"],
+
+  "sortImports": true,
+  "sortPackageJson": true,
+
+  "overrides": [
+    {
+      "files": ["**/*.css"],
+      "options": {
+        "printWidth": 120
+      }
+    },
+    {
+      "files": ["**/*.mdx"],
+      "options": {
+        "embeddedLanguageFormatting": "off"
+      }
+    },
+    {
+      "files": ["packages/brickle/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "packages/brickle/styles/tailwind.css",
+          "functions": ["cn", "cva"]
+        }
+      }
+    },
+    {
+      "files": [
+        "apps/docs/app/(docs)/**",
+        "apps/docs/components/**",
+        "apps/docs/mdx/**"
+      ],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "apps/docs/app/(docs)/globals.css",
+          "functions": ["cn", "cva"]
+        }
+      }
+    },
+    {
+      "files": ["apps/docs/app/(examples)/**", "apps/docs/examples/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "apps/docs/app/(examples)/examples.css",
+          "functions": ["cn", "cva"]
+        }
+      }
+    }
+  ]
+}

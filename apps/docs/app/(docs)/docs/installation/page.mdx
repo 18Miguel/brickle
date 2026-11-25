@@ -1,0 +1,25 @@
+export const metadata = { title: 'Installation' }
+
+# Installation
+
+Add Brickle to a React 19 project and import components from their entry point.
+
+## Install the package
+
+<InstallCommand />
+
+Brickle needs `react` 19 or later as a peer dependency.
+
+## Import a component
+
+Every component has its own entry point, so you only ship what you use.
+
+```tsx
+import { Drawer, DrawerTrigger } from 'brickle/drawer'
+```
+
+Each entry point imports its own small stylesheet with the behavioural CSS it needs. Bundlers that handle CSS imports from `node_modules` (Next.js, Vite and most others) pick it up with no extra setup.
+
+## Browser support
+
+Brickle relies on recent platform features: the Invoker Commands API (`command`, `commandfor`) and the `closedby` attribute on `<dialog>`. Check their support on [Can I use](https://caniuse.com/?search=commandfor) against the browsers you target.

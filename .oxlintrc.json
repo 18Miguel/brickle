@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y"],
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "eslint/no-unused-vars": "error",
+
+    "jsx-a11y/no-noninteractive-tabindex": [
+      "warn",
+      { "tags": ["pre"], "roles": ["tabpanel"] }
+    ],
+
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": "off",
+    "react/react-in-jsx-scope": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/components/example.tsx"],
+      "rules": {
+        "react/iframe-missing-sandbox": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+export const metadata = { title: 'Slot' }
+
+# Slot
+
+Merges its props into its single child element instead of rendering an element of its own. It powers `asChild` across Brickle.
+
+<Example name="utilities/slot" />
+
+## Usage
+
+```tsx
+import { Slot } from 'brickle/slot'
+
+<Slot className="custom-class" aria-label="Example">
+  <button type="button">Click me</button>
+</Slot>
+```
+
+Renders a single element, with no wrapper:
+
+```html
+<button type="button" class="custom-class" aria-label="Example">
+  Click me
+</button>
+```
+
+## API reference
+
+<ApiReference entry="slot" />
+
+## asChild
+
+Brickle components that render an element accept `asChild`. With it, the component renders its child through a `Slot`, so the child gets the component's behaviour and no wrapper is added.
+
+```tsx
+import { Button } from 'brickle/button'
+
+<Button asChild>
+  <a href="/docs">Documentation</a>
+</Button>
+```
+
+Pass one element that is already interactive, such as `<a>` or `<button>`, and don't nest interactive elements, like a button inside a link.
+
+## Slottable
+
+When you need elements around the one that receives the props, wrap that element in `Slottable`.
+
+```tsx
+import { Slot, Slottable } from 'brickle/slot'
+
+<Slot className="inline-flex items-center gap-2">
+  <span aria-hidden="true">🧱</span>
+  <Slottable>
+    <a href="/bricks">A link with a brick before it</a>
+  </Slottable>
+</Slot>
+```
+
+## Rules
+
+- A `Slot` needs exactly one child element, unless you use a `Slottable`.
+- Only one `Slottable` is allowed per `Slot`.
+- The child must be a valid React element. Custom components must forward the props and `ref` they receive to their DOM element.
+- The child keeps its own children, and its own props where they don't conflict with the Slot's.
+
+## Merging props
+
+When the Slot and its child set the same prop, the Slot merges them:
+
+<Table
+  headings={['Prop', 'Result']}
+  rows={[
+    ['`className`', 'Both are kept. On a conflict, such as two text colours, the child wins.'],
+    ['`style`', 'Both are merged. On a conflict, the child wins.'],
+    ['Event handlers', 'Both run, the child first. The Slot sees `event.defaultPrevented`.'],
+    ['`ref`', 'Both are set.'],
+    ['Any other prop', 'The Slot wins.']
+  ]}
+/>
+
+```tsx
+<Slot className="px-4 text-white" onClick={track}>
+  <button className="text-black" onClick={save}>
+    Save
+  </button>
+</Slot>
+```
+
+The button gets `px-4 text-black`, and a click runs `save` and then `track`.
+
+## Accessibility
+
+- `Slot` adds no element, so the child's role, name and keyboard behaviour stay its own. ARIA props passed to the Slot land on the child.
+- Inside a `Slot` with `Slottable`, hide decorative siblings such as icons with `aria-hidden="true"`, or they become part of the element's name.

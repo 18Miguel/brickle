@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    rect { fill: oklch(0.46 0.0778 65.5444); }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: oklch(0.7264 0.0581 66.6967); }
+    }
+  </style>
+  <rect x="2" y="6" width="14" height="5.5" rx="1.5" />
+  <rect x="8" y="13.5" width="14" height="5.5" rx="1.5" />
+</svg>

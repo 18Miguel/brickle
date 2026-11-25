@@ -1,0 +1,23 @@
+{
+  "name": "brickle-monorepo",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter brickle build && pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

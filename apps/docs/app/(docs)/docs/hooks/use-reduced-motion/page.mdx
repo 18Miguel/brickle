@@ -1,0 +1,27 @@
+export const metadata = { title: 'useReducedMotion' }
+
+# useReducedMotion
+
+Whether the user asked their system to reduce motion.
+
+<Example name="hooks/use-reduced-motion" />
+
+## Usage
+
+```tsx
+'use client'
+
+import { useReducedMotion } from 'brickle/use-reduced-motion'
+
+const reducedMotion = useReducedMotion()
+```
+
+For CSS animations, the `prefers-reduced-motion` media query is enough. This hook is for motion driven from JavaScript, such as scrolling into view or a view transition.
+
+## API reference
+
+<ApiReference entry="use-reduced-motion" />
+
+## Server rendering
+
+On the server and during hydration it returns `false`, then switches to the user's real setting.

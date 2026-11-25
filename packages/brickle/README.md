@@ -1,0 +1,37 @@
+# Brickle
+
+Unstyled React components. Accessible behaviour on top of the web platform. Every pixel stays yours.
+
+## Install
+
+```sh
+pnpm add brickle
+```
+
+Brickle needs React 19 or later.
+
+## Usage
+
+Every component has its own entry point, so you only ship what you use.
+
+```tsx
+import { Drawer, DrawerClose, DrawerTrigger } from 'brickle/drawer'
+
+export function Settings() {
+  return (
+    <>
+      <DrawerTrigger commandfor="settings">Open settings</DrawerTrigger>
+      <Drawer id="settings" side="right" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <DrawerClose commandfor="settings">Done</DrawerClose>
+      </Drawer>
+    </>
+  )
+}
+```
+
+Style it like the element it renders: Tailwind, CSS modules or plain CSS.
+
+## License
+
+MIT

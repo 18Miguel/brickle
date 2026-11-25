@@ -1,0 +1,29 @@
+import type { ComponentType } from 'react'
+
+import ButtonBasic from './components/button'
+import CodeBlockBasic from './components/code-block'
+import DrawerBasic from './components/drawer'
+import DotPatternBasic from './decorations/dot-pattern'
+import ReededGlassBasic from './decorations/reeded-glass'
+import UseMediaQueryBasic from './hooks/use-media-query'
+import UseReducedMotionBasic from './hooks/use-reduced-motion'
+import SlotBasic from './utilities/slot'
+
+const EXAMPLES = {
+  'components/button': ButtonBasic,
+  'components/code-block': CodeBlockBasic,
+  'components/drawer': DrawerBasic,
+  'decorations/dot-pattern': DotPatternBasic,
+  'decorations/reeded-glass': ReededGlassBasic,
+  'hooks/use-media-query': UseMediaQueryBasic,
+  'hooks/use-reduced-motion': UseReducedMotionBasic,
+  'utilities/slot': SlotBasic
+} satisfies Record<string, ComponentType>
+
+type ExampleName = keyof typeof EXAMPLES
+
+function isExampleName(name: string): name is ExampleName {
+  return Object.hasOwn(EXAMPLES, name)
+}
+
+export { EXAMPLES, type ExampleName, isExampleName }

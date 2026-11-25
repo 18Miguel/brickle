@@ -1,0 +1,89 @@
+{
+  "name": "brickle",
+  "version": "0.0.0",
+  "license": "MIT",
+  "author": "https://github.com/18Miguel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/18Miguel/brickle.git",
+    "directory": "packages/brickle"
+  },
+  "files": [
+    "dist",
+    "themes",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./button": {
+      "source": "./lib/components/button/index.ts",
+      "default": "./dist/components/button/index.js"
+    },
+    "./code-block": {
+      "source": "./lib/components/code-block/index.ts",
+      "default": "./dist/components/code-block/index.js"
+    },
+    "./dot-pattern": {
+      "source": "./lib/components/dot-pattern/index.ts",
+      "default": "./dist/components/dot-pattern/index.js"
+    },
+    "./drawer": {
+      "source": "./lib/components/drawer/index.ts",
+      "default": "./dist/components/drawer/index.js"
+    },
+    "./reeded-glass": {
+      "source": "./lib/components/reeded-glass/index.ts",
+      "default": "./dist/components/reeded-glass/index.js"
+    },
+    "./use-media-query": {
+      "source": "./lib/hooks/use-media-query/index.ts",
+      "default": "./dist/hooks/use-media-query/index.js"
+    },
+    "./use-reduced-motion": {
+      "source": "./lib/hooks/use-reduced-motion/index.ts",
+      "default": "./dist/hooks/use-reduced-motion/index.js"
+    },
+    "./slot": {
+      "source": "./lib/slot/index.ts",
+      "default": "./dist/slot/index.js"
+    },
+    "./code-block/themes/*": "./themes/code-block/*",
+    "./CHANGELOG.md": "./CHANGELOG.md"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --env.NODE_ENV=development --watch --no-clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "cn": "0.5.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "4.3.5",
+    "@tailwindcss/oxide": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "jsdom": "31.3.0",
+    "oxc-transform-react": "0.162.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsdown": "0.23.10",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

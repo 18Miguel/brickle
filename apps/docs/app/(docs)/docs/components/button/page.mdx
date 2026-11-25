@@ -1,0 +1,55 @@
+export const metadata = { title: 'Button' }
+
+# Button
+
+A native button that never submits a form by accident, and can lend its behaviour to any element.
+
+<Example name="components/button" />
+
+## Usage
+
+```tsx
+import { Button } from 'brickle/button'
+
+<Button onClick={save}>Save</Button>
+```
+
+`Button` renders `<button type="button">`. Pass `type="submit"` or `type="reset"` when you mean it.
+
+## API reference
+
+<ApiReference entry="button" />
+
+## Disabled
+
+A disabled Button also gets `aria-disabled`, which makes a handy styling hook.
+
+```tsx
+<Button disabled className="aria-disabled:opacity-50">
+  Saving…
+</Button>
+```
+
+## As a link
+
+Pass `asChild` to give the Button's behaviour to your own element, such as a link. See [asChild](/docs/utilities/slot#aschild).
+
+```tsx
+<Button asChild>
+  <a href="/docs">Documentation</a>
+</Button>
+```
+
+## Accessibility
+
+- `Button` is a native `<button>`, so it is focusable, has the `button` role and is pressed with Enter or Space.
+- A disabled Button leaves the tab order and is announced as disabled.
+- An icon-only Button has no name. Give it one with `aria-label`, and hide the icon with `aria-hidden="true"`:
+
+```tsx
+<Button aria-label="Close">
+  <XIcon aria-hidden="true" />
+</Button>
+```
+
+- With `asChild` the child keeps its own role, so a link is still announced as a link.

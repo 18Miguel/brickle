@@ -1,0 +1,52 @@
+export const metadata = { title: 'Reeded Glass' }
+
+# Reeded Glass
+
+A pane of ribbed glass over anything you put inside it. Each rib works as a small lens, so what sits behind the glass bends into vertical or horizontal streaks.
+
+<Example name="decorations/reeded-glass" />
+
+## Usage
+
+```tsx
+import { ReededGlass } from 'brickle/reeded-glass'
+
+<ReededGlass className="absolute inset-0">
+  <Light />
+</ReededGlass>
+```
+
+Reeded Glass refracts its own children, not the page behind it. Put whatever should show through the glass inside it: gradients, shapes, text or a whole layout.
+
+The effect is an SVG filter, so it looks the same in every browser and works in Server Components. Brickle draws the ribs but no colours: the glass shows whatever its children paint.
+
+## API reference
+
+<ApiReference entry="reeded-glass" />
+
+## Refraction
+
+`refraction` sets how strongly each rib bends what is behind it. Below `1` each rib magnifies a thin slice. At `1` each rib smears into a single streak. Above `1` each rib shows a smaller, mirrored copy of what is behind it, the way real reeded glass does.
+
+`shift` slides what is behind the glass across the ribs, as if the pane were seen at an angle. Pair it with a `refraction` above `1` and copies of an object trail across the glass, fading as the ribs move away from it. The example above uses `refraction={4}` and `shift={48}`.
+
+## Sheen
+
+Real glass catches light along each rib, so Reeded Glass draws a sheen by default: a bright line along one edge of every rib, a soft shade towards the other and a faint haze over the pane. It follows the ribs in both orientations.
+
+Pass `sheen={false}` for clear ribs, or to draw your own light on top. The `data-orientation` hook tells your styles which way the ribs run.
+
+## Accessibility
+
+A Decoration is hidden from assistive technology and ignores the pointer. Keep anything people need to read or click outside of it.
+
+Reeded Glass hides its children too. A link or button inside it can still take keyboard focus while screen readers can't see it, so put interactive content beside the glass, not in it:
+
+```tsx
+<div className="relative">
+  <ReededGlass className="absolute inset-0">
+    <Light />
+  </ReededGlass>
+  <a href="/docs" className="relative">Read the docs</a>
+</div>
+```

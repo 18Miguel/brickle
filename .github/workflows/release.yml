@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check for an untagged version
+        id: version
+        run: |
+          version=$(jq -r .version packages/brickle/package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$version" = "0.0.0" ] || git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.version.outputs.release == 'true'
+        run: pnpm --filter docs generate:api && pnpm lint:check && pnpm typecheck && pnpm test
+      - if: steps.version.outputs.release == 'true'
+        run: pnpm --filter brickle build && pnpm --filter brickle pack --pack-destination "$RUNNER_TEMP"
+      - if: steps.version.outputs.release == 'true'
+        name: Publish to npm
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if npm view "brickle@$VERSION" version > /dev/null 2>&1; then
+            echo "brickle@$VERSION is already on npm"
+          else
+            npm publish "$RUNNER_TEMP"/brickle-*.tgz --access public
+          fi
+      - if: steps.version.outputs.release == 'true'
+        name: Create the tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v heading="## $VERSION" '$0 == heading { found = 1; next } /^## / && found { exit } found' packages/brickle/CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+          gh release create "v$VERSION" "$RUNNER_TEMP"/brickle-*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
+
+      - name: Open or update the release PR
+        uses: changesets/action@v2.2.0
+        with:
+          pr-title: 'chore: release brickle'
+          commit-message: 'chore: release brickle'

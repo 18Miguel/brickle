@@ -1,0 +1,35 @@
+export const metadata = { title: 'Dot Pattern' }
+
+# Dot Pattern
+
+A grid of dots that fills its container, with an optional pulsing glow.
+
+<Example name="decorations/dot-pattern" />
+
+## Usage
+
+```tsx
+import { DotPattern } from 'brickle/dot-pattern'
+
+<div className="relative">
+  <DotPattern className="text-zinc-300" />
+</div>
+```
+
+Dot Pattern fills its nearest positioned ancestor, so give the container `position: relative`.
+
+The dots take their colour from `currentColor`: set it with `color` or a text colour class. It renders as SVG and works in Server Components.
+
+## API reference
+
+<ApiReference entry="dot-pattern" />
+
+## Glow
+
+`glow` draws each dot as a soft radial glow and makes the dots pulse in four staggered groups. The pulse stops when the user prefers reduced motion.
+
+## Accessibility
+
+A Decoration is hidden from assistive technology and ignores the pointer. Keep anything people need to read or click outside of it.
+
+With `glow`, the pulse stops when the user prefers reduced motion.
