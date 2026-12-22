@@ -12,6 +12,7 @@ export default defineConfig({
     }
   },
   test: {
+    name: '@brickle/react',
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     include: ['lib/**/*.test.{ts,tsx}', 'shared/**/*.test.{ts,tsx}'],
