@@ -33,7 +33,7 @@ git rebase --force-rebase -S origin/main
 git push --force-with-lease
 ```
 
-On a Dependabot pull request, comment `@dependabot rebase` instead.
+On a Dependabot pull request, comment `@dependabot recreate` instead.
 
 ## Land a pull request
 
