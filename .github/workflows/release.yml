@@ -44,15 +44,33 @@ jobs:
       - if: steps.version.outputs.release == 'true'
         run: pnpm --filter @brickle/react build && pnpm --filter @brickle/react pack --pack-destination "$RUNNER_TEMP"
       - if: steps.version.outputs.release == 'true'
-        name: Publish to npm
+        name: Make sure npm can stage
+        run: |
+          required=11.15.0
+          current=$(npm --version)
+          if [ "$(printf '%s\n' "$required" "$current" | sort -V | head -n 1)" != "$required" ]; then
+            npm install --global npm@latest
+          fi
+          npm --version
+      - if: steps.version.outputs.release == 'true'
+        name: Stage the version on npm
+        working-directory: packages/brickle
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          set -o pipefail
           if npm view "@brickle/react@$VERSION" version > /dev/null 2>&1; then
             echo "@brickle/react@$VERSION is already on npm"
-          else
-            npm publish "$RUNNER_TEMP"/brickle-react-*.tgz --access public
+            exit 0
           fi
+          if ! npm stage publish --access public 2>&1 | tee "$RUNNER_TEMP/stage.log"; then
+            if grep -qiE 'EPUBLISHCONFLICT|previously published|already (been )?staged|cannot publish over' "$RUNNER_TEMP/stage.log"; then
+              echo "@brickle/react@$VERSION is already staged"
+            else
+              exit 1
+            fi
+          fi
+          echo "@brickle/react@$VERSION is staged. Approve it under Staged Packages on npmjs.com, or with npm stage approve." >> "$GITHUB_STEP_SUMMARY"
       - if: steps.version.outputs.release == 'true'
         name: Create the tag and GitHub release
         env:
