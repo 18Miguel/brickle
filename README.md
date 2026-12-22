@@ -1,5 +1,7 @@
 # Brickle
 
+[![npm version](https://img.shields.io/npm/v/@brickle/react)](https://www.npmjs.com/package/@brickle/react)
+
 Unstyled React components. Accessible behaviour on top of the web platform. Every pixel stays yours.
 
 ## Install
