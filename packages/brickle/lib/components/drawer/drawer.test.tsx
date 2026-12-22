@@ -34,6 +34,11 @@ describe('Drawer', () => {
     expect(renderDrawer({ side: 'left' })).toHaveAttribute('data-side', 'left')
   })
 
+  it('exposes whether it is lazy', () => {
+    expect(renderDrawer({ lazy: true })).toHaveAttribute('data-lazy')
+    expect(renderDrawer()).not.toHaveAttribute('data-lazy')
+  })
+
   it('keeps the dialog role when it cannot be dismissed', () => {
     const dialog = renderDrawer({ closedby: 'none' })
 

@@ -1,17 +1,26 @@
+import { Drawer } from '@lib/components/drawer'
 import { fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { Drawer } from './index'
+import { Dialog } from './index'
 
 type ClosedBy = 'any' | 'closerequest' | 'none'
 
-function setup(closedby: ClosedBy = 'any') {
+const COMPONENTS = [
+  ['Dialog', Dialog],
+  ['Drawer', Drawer]
+] as const
+
+function renderDialog(
+  Component: (typeof COMPONENTS)[number][1],
+  closedby: ClosedBy = 'any'
+) {
   const { getByTestId } = render(
-    <Drawer id="light-drawer" data-testid="light-drawer" closedby={closedby}>
+    <Component id="light-dialog" data-testid="light-dialog" closedby={closedby}>
       <p data-testid="light-content">Bricks</p>
-    </Drawer>
+    </Component>
   )
-  const dialog = getByTestId('light-drawer')
+  const dialog = getByTestId('light-dialog')
   if (!(dialog instanceof HTMLDialogElement))
     throw new Error('Invalid dialog element')
 
@@ -28,7 +37,9 @@ function setup(closedby: ClosedBy = 'any') {
   return { dialog, content: getByTestId('light-content'), requestClose, press }
 }
 
-describe('Drawer light dismiss fallback', () => {
+describe.each(COMPONENTS)('%s light dismiss fallback', (_name, Component) => {
+  const setup = (closedby?: ClosedBy) => renderDialog(Component, closedby)
+
   afterEach(() => {
     delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement>).closedBy
   })
@@ -41,7 +52,7 @@ describe('Drawer light dismiss fallback', () => {
     expect(requestClose).toHaveBeenCalledTimes(1)
   })
 
-  test('ignores a click inside the drawer', () => {
+  test('ignores a click inside the dialog', () => {
     const { dialog, content, requestClose, press } = setup()
 
     press(dialog, 200, 700)
@@ -50,7 +61,7 @@ describe('Drawer light dismiss fallback', () => {
     expect(requestClose).not.toHaveBeenCalled()
   })
 
-  test('ignores a press that starts inside the drawer', () => {
+  test('ignores a press that starts inside the dialog', () => {
     const { dialog, requestClose } = setup()
 
     fireEvent.pointerDown(dialog, { clientX: 200, clientY: 700 })

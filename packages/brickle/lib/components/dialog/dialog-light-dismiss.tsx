@@ -12,7 +12,7 @@ function isOutside(dialog: HTMLDialogElement, event: MouseEvent) {
   )
 }
 
-function DrawerLightDismiss({ dialogId }: { dialogId: string }) {
+function DialogLightDismiss({ dialogId }: { dialogId: string }) {
   useEffect(() => {
     if ('closedBy' in HTMLDialogElement.prototype) return undefined
     const dialog = document.getElementById(dialogId)
@@ -44,4 +44,4 @@ function DrawerLightDismiss({ dialogId }: { dialogId: string }) {
   return null
 }
 
-export { DrawerLightDismiss }
+export { DialogLightDismiss }

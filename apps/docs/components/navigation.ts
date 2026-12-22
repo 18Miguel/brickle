@@ -24,6 +24,7 @@ const NAVIGATION: NavigationSection[] = [
     links: [
       { title: 'Button', href: '/docs/components/button' },
       { title: 'Code Block', href: '/docs/components/code-block' },
+      { title: 'Dialog', href: '/docs/components/dialog' },
       { title: 'Drawer', href: '/docs/components/drawer' },
       { title: 'Alert Drawer', href: '/docs/components/alert-drawer' }
     ]

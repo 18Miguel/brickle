@@ -1,0 +1,72 @@
+export const metadata = { title: 'Dialog' }
+
+# Dialog
+
+A modal window in the centre of the screen, built on the native `<dialog>`.
+
+<Example name="components/dialog" />
+
+## Usage
+
+```tsx
+import { Dialog, DialogClose, DialogTrigger } from '@brickle/react/dialog'
+
+const DIALOG_ID = 'rename-wall'
+
+<DialogTrigger commandfor={DIALOG_ID}>Rename wall</DialogTrigger>
+
+<Dialog id={DIALOG_ID} aria-labelledby="rename-wall-title">
+  <h2 id="rename-wall-title">Rename wall</h2>
+  {/* your content */}
+  <DialogClose commandfor={DIALOG_ID}>Cancel</DialogClose>
+</Dialog>
+```
+
+`DialogTrigger` and `DialogClose` point at the Dialog through its `id`, using the browser's Invoker Commands API. No state, no handlers.
+
+## API reference
+
+<ApiReference entry="dialog" />
+
+## Closing the dialog
+
+`closedby` decides which user actions close the Dialog:
+
+<Table
+  headings={['Value', 'Click outside', 'Escape and back gesture']}
+  rows={[
+    ['`"any"`', 'Yes', 'Yes'],
+    ['`"closerequest"`', 'No', 'Yes'],
+    ['`"none"`', 'No', 'No']
+  ]}
+/>
+
+A `DialogClose` always closes it, and so does submitting a `<form method="dialog">` inside it.
+
+## Mounting content only when open
+
+By default the content is in the page from the start, hidden by the browser. It works before JavaScript loads and keeps its state between openings. Add `lazy` to mount it only while the Dialog is open:
+
+```tsx
+<Dialog id="rename-wall" lazy aria-label="Rename wall">
+  …
+</Dialog>
+```
+
+- The content stays out of the HTML, and starts fresh on every opening.
+- It can still be Server Components. They render on the server and are sent with the page, so `lazy` doesn't save that work.
+- The Dialog is empty until JavaScript loads.
+- The first focusable element gets focus. `autoFocus` on a later one has no effect.
+- Name the Dialog with `aria-label`, or with `aria-labelledby` pointing at a heading inside it.
+
+## Asking for an urgent response
+
+Give the Dialog `role="alertdialog"` when it interrupts the user, such as to confirm a deletion. The advice for an [Alert Drawer](/docs/components/alert-drawer) applies here too.
+
+## Accessibility
+
+- Name every Dialog, usually with `aria-labelledby` pointing at its heading, so screen readers say what opened.
+- The Dialog is modal. The browser traps focus inside it, makes the rest of the page inert and returns focus to the trigger on close.
+- While closed, the browser hides it, so its content stays out of the accessibility tree even before JavaScript loads.
+- `DialogTrigger` sets `aria-haspopup="dialog"` and points `aria-controls` at its Dialog.
+- Include a `DialogClose`, so touch and screen reader users can close the dialog without Escape.
