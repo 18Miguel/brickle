@@ -81,7 +81,7 @@ describe('Button', () => {
 
     render(
       <Button asChild onClick={onClick}>
-        <a href="/save">Save</a>
+        <a href="#save">Save</a>
       </Button>
     )
 
