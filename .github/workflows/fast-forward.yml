@@ -10,6 +10,7 @@ concurrency:
 
 permissions:
   contents: read
+  issues: write
   pull-requests: write
 
 jobs:
@@ -22,6 +23,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PR_NUMBER: ${{ github.event.issue.number }}
+      REACTIONS: repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions
     steps:
       - name: Check the pull request
         id: pr
@@ -45,6 +47,8 @@ jobs:
             admin | write) ;;
             *) refuse "Only people with write access can land a pull request." ;;
           esac
+          gh api "$REACTIONS" -f content=eyes --silent || true
+
           [ "$HAS_KEY" = true ] || refuse "The FAST_FORWARD_KEY secret is missing."
 
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
@@ -58,6 +62,7 @@ jobs:
           echo "sha=$(field .head.sha)" >> "$GITHUB_OUTPUT"
 
       - if: steps.pr.outputs.sha != ''
+        id: checkout
         uses: actions/checkout@v7
         with:
           ref: main
@@ -72,10 +77,12 @@ jobs:
           set -o pipefail
           git fetch origin "$HEAD_SHA"
           git push origin "$HEAD_SHA:refs/heads/main" 2>&1 | tee "$RUNNER_TEMP/push.log"
+          gh api "$REACTIONS" -f content=rocket --silent || true
 
       - if: failure()
         name: Explain the failure
         env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           {
@@ -83,6 +90,10 @@ jobs:
             echo
             if [ -f "$RUNNER_TEMP/reason.txt" ]; then
               cat "$RUNNER_TEMP/reason.txt"
+            elif [ "$CHECKOUT" = failure ]; then
+              echo "Could not fetch the repo. Check the deploy key and the FAST_FORWARD_KEY secret."
+            elif grep -qsE "\((non-fast-forward|fetch first)\)" "$RUNNER_TEMP/push.log"; then
+              echo "This branch is behind main. Rebase it first."
             elif [ -f "$RUNNER_TEMP/push.log" ]; then
               echo '```text'
               cat "$RUNNER_TEMP/push.log"
