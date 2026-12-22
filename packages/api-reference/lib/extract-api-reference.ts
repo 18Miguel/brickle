@@ -1,11 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import type {
-  FunctionDeclaration,
-  LiteralTypeNode,
-  Node
-} from 'typescript/unstable/ast'
+import type { FunctionDeclaration, LiteralTypeNode, Node } from 'typescript/ast'
 import {
   isExpressionWithTypeArguments,
   isFunctionDeclaration,
@@ -20,7 +16,7 @@ import {
   isTypeLiteralNode,
   isTypeParameterDeclaration,
   isTypeReferenceNode
-} from 'typescript/unstable/ast/is'
+} from 'typescript/ast/is'
 import {
   API,
   type Checker,
@@ -28,7 +24,7 @@ import {
   type Symbol as TypeScriptSymbol,
   SymbolFlags,
   type Type
-} from 'typescript/unstable/sync'
+} from 'typescript/sync'
 
 import type {
   ApiReference,
@@ -42,6 +38,7 @@ import type {
 interface ExtractionContext {
   checker: Checker
   project: Project
+  printer: API['printer']
   packageRoot: string
 }
 
@@ -56,8 +53,8 @@ export function extractApiReference(packageRoot: string): ApiReference {
   const api = new API({ cwd: packageRoot })
 
   try {
-    const snapshot = api.updateSnapshot({
-      openProject: join(packageRoot, 'tsconfig.json')
+    const snapshot = api.createSnapshot({
+      openProjects: [join(packageRoot, 'tsconfig.json')]
     })
     const [project] = snapshot.getProjects()
     if (!project)
@@ -66,6 +63,7 @@ export function extractApiReference(packageRoot: string): ApiReference {
     const context: ExtractionContext = {
       checker: project.checker,
       project,
+      printer: api.printer,
       packageRoot: `${normalizePath(packageRoot)}/`
     }
 
@@ -125,7 +123,7 @@ function extractHook(
   symbol: TypeScriptSymbol,
   declaration: FunctionDeclaration
 ): HookReference {
-  const { checker, project } = context
+  const { checker } = context
   const tags = symbol.getJsDocTags(checker)
   const parameterDescriptions = new Map(
     tags
@@ -147,7 +145,7 @@ function extractHook(
           name: parameterSymbol.name,
           type: parameterType ? formatType(checker, parameterType) : 'unknown',
           default: parameter.initializer
-            ? project.emitter.printNode(parameter.initializer)
+            ? context.printer.printNode(parameter.initializer)
             : undefined,
           required: !parameter.questionToken && !parameter.initializer,
           description: parameterDescriptions.get(parameterSymbol.name) ?? ''
@@ -319,7 +317,7 @@ function readDestructuredDefaults(
 
     const value = isStringLiteral(element.initializer)
       ? JSON.stringify(element.initializer.text)
-      : context.project.emitter.printNode(element.initializer)
+      : context.printer.printNode(element.initializer)
     defaults.set(key, value)
   }
 
