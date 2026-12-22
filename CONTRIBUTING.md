@@ -37,7 +37,22 @@ On a Dependabot pull request, comment `@dependabot rebase` instead.
 
 ## Land a pull request
 
-This part is for maintainers. GitHub's **Rebase and merge** button creates new, unsigned commits, so `main` rejects them. Fast-forward `main` to the pull request's branch instead.
+This part is for maintainers. GitHub's **Rebase and merge** button creates new, unsigned commits, so `main` rejects them. Fast-forward `main` to the pull request's branch instead, which keeps the same commits:
+
+```text
+Before:  A ── B            ← main
+               └── C ── D  ← my-branch
+
+After:   A ── B ── C ── D  ← main, my-branch
+```
+
+Do it once the pull request is ready for review and `check` is green. GitHub then marks it as merged.
+
+### From GitHub
+
+Comment `/fast-forward` on the pull request. If it can't land, you get a reply with the reason.
+
+### From your terminal
 
 Add the alias once:
 
@@ -45,10 +60,10 @@ Add the alias once:
 git config alias.land '!f() { b="${1:?usage: git land <branch>}"; git fetch origin && git push origin "refs/remotes/origin/$b:refs/heads/main"; }; f'
 ```
 
-Then, once `check` is green:
+Then land the branch:
 
 ```sh
 git land my-branch
 ```
 
-GitHub marks the pull request as merged. If the push is rejected, the branch is behind `main`, a commit is unsigned or `check` hasn't passed.
+If the push is rejected, the pull request is still a draft, the branch is behind `main`, a commit is unsigned or `check` hasn't passed.

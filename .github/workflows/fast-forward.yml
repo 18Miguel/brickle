@@ -1,0 +1,92 @@
+name: Fast-forward
+
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: fast-forward
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  land:
+    if: >-
+      github.event.issue.pull_request &&
+      contains(github.event.comment.body, '/fast-forward') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Check the pull request
+        id: pr
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          HAS_KEY: ${{ secrets.FAST_FORWARD_KEY != '' }}
+        run: |
+          if ! [[ "$COMMENT" =~ ^[[:space:]]*/fast-forward[[:space:]]*$ ]]; then
+            echo "The comment only mentions the command."
+            exit 0
+          fi
+
+          refuse() {
+            echo "$1" | tee "$RUNNER_TEMP/reason.txt"
+            exit 1
+          }
+
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENTER/permission" --jq .permission)
+          case "$permission" in
+            admin | write) ;;
+            *) refuse "Only people with write access can land a pull request." ;;
+          esac
+          [ "$HAS_KEY" = true ] || refuse "The FAST_FORWARD_KEY secret is missing."
+
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+          field() { jq -r "$1" <<< "$pr"; }
+
+          [ "$(field .state)" = open ] || refuse "This pull request isn't open."
+          [ "$(field .draft)" = false ] || refuse "This pull request is still a draft."
+          [ "$(field .base.ref)" = main ] || refuse "This pull request doesn't target main."
+          [ "$(field .head.repo.full_name)" = "$GITHUB_REPOSITORY" ] || refuse "This pull request comes from a fork."
+
+          echo "sha=$(field .head.sha)" >> "$GITHUB_OUTPUT"
+
+      - if: steps.pr.outputs.sha != ''
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.FAST_FORWARD_KEY }}
+
+      - if: steps.pr.outputs.sha != ''
+        name: Fast-forward main
+        env:
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          set -o pipefail
+          git fetch origin "$HEAD_SHA"
+          git push origin "$HEAD_SHA:refs/heads/main" 2>&1 | tee "$RUNNER_TEMP/push.log"
+
+      - if: failure()
+        name: Explain the failure
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "Not landed. [See the run]($RUN_URL)."
+            echo
+            if [ -f "$RUNNER_TEMP/reason.txt" ]; then
+              cat "$RUNNER_TEMP/reason.txt"
+            elif [ -f "$RUNNER_TEMP/push.log" ]; then
+              echo '```text'
+              cat "$RUNNER_TEMP/push.log"
+              echo '```'
+            fi
+          } > "$RUNNER_TEMP/reply.md"
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
