@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 
+import AlertDrawerBasic from './components/alert-drawer'
 import ButtonBasic from './components/button'
 import CodeBlockBasic from './components/code-block'
 import DrawerBasic from './components/drawer'
@@ -10,6 +11,7 @@ import UseReducedMotionBasic from './hooks/use-reduced-motion'
 import SlotBasic from './utilities/slot'
 
 const EXAMPLES = {
+  'components/alert-drawer': AlertDrawerBasic,
   'components/button': ButtonBasic,
   'components/code-block': CodeBlockBasic,
   'components/drawer': DrawerBasic,

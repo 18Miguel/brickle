@@ -49,25 +49,7 @@ const DRAWER_ID = 'settings'
 
 A `DrawerClose` always closes it.
 
-### Alert drawers
-
-Brickle never turns a Drawer into an alert dialog on its own, not even with `closedby="none"`. That value only says how the drawer can be closed, not how urgent it is. A menu or a form you can't dismiss by accident is still a plain dialog, and screen readers would announce it wrongly as an alert.
-
-When a drawer really interrupts the user to confirm something urgent, say so with `role="alertdialog"`, and usually `closedby="none"` too. Point `aria-describedby` at the message, so screen readers read it as the drawer opens:
-
-```tsx
-<Drawer
-  id="delete-wall"
-  role="alertdialog"
-  closedby="none"
-  aria-labelledby="delete-wall-title"
-  aria-describedby="delete-wall-description"
->
-  <h2 id="delete-wall-title">Delete this wall?</h2>
-  <p id="delete-wall-description">Its 312 bricks can't be brought back.</p>
-  …
-</Drawer>
-```
+`closedby="none"` doesn't turn a Drawer into an alert: it only says how the drawer can be closed, not how urgent it is. For urgent confirmations, see [Alert Drawer](/docs/components/alert-drawer).
 
 ## Styling by side
 

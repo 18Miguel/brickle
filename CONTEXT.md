@@ -28,6 +28,10 @@ _Avoid_: Polymorphism, `as` prop
 The utility that powers Composition, also exported for building your own components.
 _Avoid_: Part (a Part is a piece of a compound component)
 
+**Alert drawer**:
+A Drawer that interrupts the user with something urgent and needs a response, such as confirming a deletion. It is a way of using Drawer, not a component of its own.
+_Avoid_: Alert dialog (that is the ARIA role), confirmation drawer
+
 **Styling hook**:
 A public data attribute a component sets on its element (such as `data-side` or `data-dragging`) for consumers to style against. Each one is documented with its possible values.
 _Avoid_: State attribute, selector

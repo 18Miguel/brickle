@@ -1,0 +1,64 @@
+export const metadata = { title: 'Alert Drawer' }
+
+# Alert Drawer
+
+A [Drawer](/docs/components/drawer) that interrupts the user with something urgent and needs a response, such as confirming a deletion.
+
+<Example name="components/alert-drawer" />
+
+## Usage
+
+There is no separate component to import. Give a Drawer `role="alertdialog"` and put the response in a form:
+
+```tsx
+import { Drawer, DrawerClose, DrawerTrigger } from '@brickle/react/drawer'
+
+const DRAWER_ID = 'delete-wall'
+
+<DrawerTrigger commandfor={DRAWER_ID}>Delete wall</DrawerTrigger>
+
+<Drawer
+  id={DRAWER_ID}
+  role="alertdialog"
+  closedby="closerequest"
+  aria-labelledby="delete-wall-title"
+  aria-describedby="delete-wall-description"
+>
+  <form method="dialog" aria-labelledby="delete-wall-title">
+    <h2 id="delete-wall-title">Delete this wall?</h2>
+    <p id="delete-wall-description">Its 312 bricks can't be brought back.</p>
+    <DrawerClose commandfor={DRAWER_ID}>Cancel</DrawerClose>
+    <button type="submit">Delete</button>
+  </form>
+</Drawer>
+```
+
+## API reference
+
+An alert drawer uses the same parts and props as any other Drawer. See the [Drawer API reference](/docs/components/drawer#api-reference).
+
+## Handling the response
+
+Submitting a `<form method="dialog">` closes the Drawer without a request to the server. No state, no handlers, so it works in a Server Component.
+
+To act on the response, add `onSubmit` to the form, inside a Client Component:
+
+```tsx
+<form method="dialog" onSubmit={deleteWall}>
+  …
+</form>
+```
+
+It runs only when the user confirms. `DrawerClose` is a `type="button"`, so cancelling never submits the form, and neither does Escape.
+
+## Choosing how it closes
+
+- Use `closedby="closerequest"` for most alerts. A stray click outside does nothing, while Escape and the back gesture still cancel.
+- Use `closedby="none"` only when the user has to pick one of your buttons, because it takes Escape away from keyboard users.
+- Leave out `DrawerHandle`, so an alert can't be dragged away.
+
+## Accessibility
+
+- Keep `role="alertdialog"` for urgent interruptions. A menu or a long form is a plain dialog, even when it can't be dismissed by accident.
+- Point `aria-labelledby` at the heading and `aria-describedby` at the message, so screen readers read both as the drawer opens.
+- Put the safest action first. The browser focuses the first button when the drawer opens, so pressing Enter straight away cancels.
