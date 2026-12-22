@@ -8,6 +8,10 @@ An unstyled React component library, in the spirit of Radix UI and Base UI, plus
 A component that carries no visual opinion: it ships only the CSS its behaviour or layout needs to work, and leaves everything visual to the consumer.
 _Avoid_: Headless (Brickle does ship some CSS), bare, raw
 
+**Server-first**:
+A component that can be used from a Server Component as it is, and whose HTML is useful before JavaScript loads.
+_Avoid_: RSC-compatible, isomorphic, zero-JS (a Server-first component may still ship some)
+
 **Behavioural CSS**:
 The minimal, `brickle:`-prefixed CSS a component ships so that it functions, such as a Drawer's position for its side.
 _Avoid_: Default styles, base theme
@@ -31,6 +35,10 @@ _Avoid_: Part (a Part is a piece of a compound component)
 **Alert drawer**:
 A Drawer that interrupts the user with something urgent and needs a response, such as confirming a deletion. It is a way of using Drawer, not a component of its own.
 _Avoid_: Alert dialog (that is the ARIA role), confirmation drawer
+
+**Command palette**:
+A search input with a list of items it filters, where choosing an item goes to a page or runs an action.
+_Avoid_: Command search, command menu, Command (that is the browser attribute `DrawerTrigger` uses), Combobox (that picks a value for a form)
 
 **Styling hook**:
 A public data attribute a component sets on its element (such as `data-side` or `data-dragging`) for consumers to style against. Each one is documented with its possible values.
