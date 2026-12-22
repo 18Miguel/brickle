@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: 'security'
   },
+  redirects: async () => [
+    {
+      source: '/docs',
+      destination: '/docs/installation',
+      permanent: false
+    }
+  ],
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   reactCompiler: true,
   cacheComponents: true,
