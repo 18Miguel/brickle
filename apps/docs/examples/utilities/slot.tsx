@@ -1,4 +1,4 @@
-import { Slot } from 'brickle/slot'
+import { Slot } from '@brickle/react/slot'
 
 import { BaseButton } from '../components/button'
 

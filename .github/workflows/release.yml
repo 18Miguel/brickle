@@ -42,16 +42,16 @@ jobs:
       - if: steps.version.outputs.release == 'true'
         run: pnpm --filter docs generate:api && pnpm lint:check && pnpm typecheck && pnpm test
       - if: steps.version.outputs.release == 'true'
-        run: pnpm --filter brickle build && pnpm --filter brickle pack --pack-destination "$RUNNER_TEMP"
+        run: pnpm --filter @brickle/react build && pnpm --filter @brickle/react pack --pack-destination "$RUNNER_TEMP"
       - if: steps.version.outputs.release == 'true'
         name: Publish to npm
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if npm view "brickle@$VERSION" version > /dev/null 2>&1; then
-            echo "brickle@$VERSION is already on npm"
+          if npm view "@brickle/react@$VERSION" version > /dev/null 2>&1; then
+            echo "@brickle/react@$VERSION is already on npm"
           else
-            npm publish "$RUNNER_TEMP"/brickle-*.tgz --access public
+            npm publish "$RUNNER_TEMP"/brickle-react-*.tgz --access public
           fi
       - if: steps.version.outputs.release == 'true'
         name: Create the tag and GitHub release
@@ -60,7 +60,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           awk -v heading="## $VERSION" '$0 == heading { found = 1; next } /^## / && found { exit } found' packages/brickle/CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
-          gh release create "v$VERSION" "$RUNNER_TEMP"/brickle-*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release create "v$VERSION" "$RUNNER_TEMP"/brickle-react-*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
 
       - name: Open or update the release PR
         uses: changesets/action@v2.2.0

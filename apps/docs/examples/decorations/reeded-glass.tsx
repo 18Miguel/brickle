@@ -1,4 +1,4 @@
-import { ReededGlass } from 'brickle/reeded-glass'
+import { ReededGlass } from '@brickle/react/reeded-glass'
 import Image from 'next/image'
 
 import pot from '@/assets/pot.webp'

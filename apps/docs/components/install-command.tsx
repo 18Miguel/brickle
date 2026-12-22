@@ -27,7 +27,7 @@ interface InstallCommandProps {
 }
 
 function InstallCommand({
-  packages = 'brickle',
+  packages = '@brickle/react',
   className
 }: InstallCommandProps) {
   const name = useId()

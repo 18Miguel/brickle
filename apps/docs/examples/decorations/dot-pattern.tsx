@@ -1,4 +1,4 @@
-import { DotPattern } from 'brickle/dot-pattern'
+import { DotPattern } from '@brickle/react/dot-pattern'
 
 function Demo() {
   return (

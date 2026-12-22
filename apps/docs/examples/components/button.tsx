@@ -1,4 +1,4 @@
-import { Button, type ButtonProps } from 'brickle/button'
+import { Button, type ButtonProps } from '@brickle/react/button'
 import { cn } from 'cn'
 
 function BaseButton({ className, ...props }: ButtonProps) {

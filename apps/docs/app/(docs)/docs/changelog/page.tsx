@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import Changelog from 'brickle/CHANGELOG.md'
+import Changelog from '@brickle/react/CHANGELOG.md'
 
 export const metadata = { title: 'Changelog' }
 
 const changelogSource = readFileSync(
-  join(process.cwd(), 'node_modules', 'brickle', 'CHANGELOG.md'),
+  join(process.cwd(), 'node_modules', '@brickle', 'react', 'CHANGELOG.md'),
   'utf8'
 )
 const hasReleases = /^## /m.test(changelogSource)

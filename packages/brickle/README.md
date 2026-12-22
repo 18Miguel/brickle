@@ -5,7 +5,7 @@ Unstyled React components. Accessible behaviour on top of the web platform. Ever
 ## Install
 
 ```sh
-pnpm add brickle
+pnpm add @brickle/react
 ```
 
 Brickle needs React 19 or later.
@@ -15,7 +15,7 @@ Brickle needs React 19 or later.
 Every component has its own entry point, so you only ship what you use.
 
 ```tsx
-import { Drawer, DrawerClose, DrawerTrigger } from 'brickle/drawer'
+import { Drawer, DrawerClose, DrawerTrigger } from '@brickle/react/drawer'
 
 export function Settings() {
   return (

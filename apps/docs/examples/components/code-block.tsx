@@ -1,10 +1,10 @@
-import 'brickle/code-block/themes/github.css'
+import '@brickle/react/code-block/themes/github.css'
 import {
   CodeBlock,
   CodeBlockContent,
   CodeBlockCopy,
   CodeBlockHeader
-} from 'brickle/code-block'
+} from '@brickle/react/code-block'
 import { cn } from 'cn'
 
 import { BaseButton } from './button'

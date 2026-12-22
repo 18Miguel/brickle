@@ -2,7 +2,7 @@
   "name": "brickle-monorepo",
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter brickle build && pnpm -r --parallel dev",
+    "dev": "pnpm --filter @brickle/react build && pnpm -r --parallel dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",

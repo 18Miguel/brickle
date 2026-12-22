@@ -3,10 +3,10 @@ import {
   CodeBlockContent,
   CodeBlockCopy,
   CodeBlockHeader
-} from 'brickle/code-block'
+} from '@brickle/react/code-block'
 import { cn } from 'cn'
 
-import 'brickle/code-block/themes/brickle.css'
+import '@brickle/react/code-block/themes/brickle.css'
 
 interface CodeFigureProps {
   code: string

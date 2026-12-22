@@ -14,7 +14,7 @@ import {
   CodeBlockContent,
   CodeBlockCopy,
   CodeBlockHeader
-} from 'brickle/code-block'
+} from '@brickle/react/code-block'
 
 <CodeBlock>
   <CodeBlockHeader>
@@ -41,14 +41,14 @@ After a copy the button carries `data-copied` for a moment.
 Every token carries a `data-token` attribute, so colouring code is a few lines of CSS. Brickle ships two themes to start from: they colour the tokens and style the `data-line` and `data-highlighted` hooks. Import one and every Code Block on the page uses it:
 
 ```tsx
-import 'brickle/code-block/themes/github.css'
+import '@brickle/react/code-block/themes/github.css'
 ```
 
 <Table
   headings={['Theme', 'Import']}
   rows={[
-    ['Brickle', '`brickle/code-block/themes/brickle.css`'],
-    ['GitHub', '`brickle/code-block/themes/github.css`']
+    ['Brickle', '`@brickle/react/code-block/themes/brickle.css`'],
+    ['GitHub', '`@brickle/react/code-block/themes/github.css`']
   ]}
 />
 

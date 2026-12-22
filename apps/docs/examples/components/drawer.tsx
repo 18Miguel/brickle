@@ -3,7 +3,7 @@ import {
   DrawerClose,
   DrawerHandle,
   DrawerTrigger
-} from 'brickle/drawer'
+} from '@brickle/react/drawer'
 import { cn } from 'cn'
 import { Fragment } from 'react'
 

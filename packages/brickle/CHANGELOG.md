@@ -1,1 +1,1 @@
-# brickle
+# @brickle/react

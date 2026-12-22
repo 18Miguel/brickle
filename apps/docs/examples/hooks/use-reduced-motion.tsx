@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'brickle/use-reduced-motion'
+import { useReducedMotion } from '@brickle/react/use-reduced-motion'
 
 function Demo() {
   const reducedMotion = useReducedMotion()

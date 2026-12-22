@@ -9,7 +9,7 @@ interface NavigationSection {
 }
 
 const REPOSITORY_URL = 'https://github.com/18Miguel/brickle'
-const NPM_URL = 'https://www.npmjs.com/package/brickle'
+const NPM_URL = 'https://www.npmjs.com/package/@brickle/react'
 
 const NAVIGATION: NavigationSection[] = [
   {

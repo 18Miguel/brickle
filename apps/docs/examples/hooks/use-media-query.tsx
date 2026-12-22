@@ -1,6 +1,6 @@
 'use client'
 
-import { useMediaQuery } from 'brickle/use-media-query'
+import { useMediaQuery } from '@brickle/react/use-media-query'
 
 function Demo() {
   const isWide = useMediaQuery('(min-width: 768px)')

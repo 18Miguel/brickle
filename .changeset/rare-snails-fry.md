@@ -1,5 +1,5 @@
 ---
-brickle: minor
+'@brickle/react': minor
 ---
 
 First release of Brickle: unstyled, accessible React components for React 19.
