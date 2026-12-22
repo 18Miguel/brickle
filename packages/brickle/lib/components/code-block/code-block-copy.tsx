@@ -41,7 +41,7 @@ function CodeBlockCopy({
   className,
   ...props
 }: Omit<CodeBlockCopyProps, 'ref'>) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<boolean>(false)
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   const Element = asChild ? Slot : Button
 
