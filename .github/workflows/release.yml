@@ -81,7 +81,16 @@ jobs:
           gh release create "v$VERSION" "$RUNNER_TEMP"/brickle-react-*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
 
       - name: Open or update the release PR
+        id: changesets
         uses: changesets/action@v2.2.0
         with:
           pr-title: 'chore: release brickle'
           commit-message: 'chore: release brickle'
+      - if: steps.changesets.outputs.pr-number != ''
+        name: Label the release PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.changesets.outputs.pr-number }}
+        run: |
+          gh label create release --description "Version bump and changelog" --color 0E8A16 || true
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -f "labels[]=release"
