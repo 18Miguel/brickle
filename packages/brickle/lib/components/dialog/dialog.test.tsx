@@ -20,10 +20,10 @@ describe('Dialog', () => {
   })
 
   it('lets the consumer className override its behavioural CSS', () => {
-    const dialog = renderDialog({ className: 'p-4 mt-20' })
+    const dialog = renderDialog({ className: 'p-4 place-self-end' })
 
-    expect(dialog).toHaveClass('p-4', 'mt-20')
-    expect(dialog).not.toHaveClass('brickle:p-0')
+    expect(dialog).toHaveClass('p-4', 'place-self-end')
+    expect(dialog).not.toHaveClass('brickle:p-0', 'brickle:place-self-center')
     expect(dialog).toHaveClass('brickle:fixed')
   })
 

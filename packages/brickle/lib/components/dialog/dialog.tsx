@@ -48,7 +48,7 @@ function Dialog({
       closedby={closedby}
       className={cn(
         DIALOG_CLASSES,
-        'brickle:inset-0 brickle:m-auto',
+        'brickle:inset-0 brickle:place-self-center',
         'brickle:opacity-0 brickle:open:opacity-100 brickle:starting:open:opacity-0',
         'brickle:transition-[opacity,display,overlay] brickle:transition-discrete brickle:duration-300 brickle:motion-reduce:transition-none',
         className
