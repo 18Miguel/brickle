@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 
+import { MobileNavigation } from '@/components/mobile-navigation'
 import { SiteCursor } from '@/components/site-cursor'
 import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
 import { ThemeScript } from '@/components/theme-script'
 
 import './globals.css'
@@ -40,9 +40,9 @@ function RootLayout({ children }: LayoutProps<'/'>) {
         <SiteCursor />
       </head>
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
         {children}
         <SiteFooter />
+        <MobileNavigation />
       </body>
     </html>
   )
