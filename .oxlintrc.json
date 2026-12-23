@@ -26,6 +26,13 @@
       "rules": {
         "react/iframe-missing-sandbox": "off"
       }
+    },
+    {
+      "files": ["**/components/command-palette/*.tsx"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/role-has-required-aria-props": "off"
+      }
     }
   ]
 }

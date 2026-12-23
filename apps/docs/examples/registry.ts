@@ -3,6 +3,7 @@ import type { ComponentType } from 'react'
 import AlertDrawerBasic from './components/alert-drawer'
 import ButtonBasic from './components/button'
 import CodeBlockBasic from './components/code-block'
+import CommandPaletteBasic from './components/command-palette'
 import DialogBasic from './components/dialog'
 import DrawerBasic from './components/drawer'
 import DotPatternBasic from './decorations/dot-pattern'
@@ -15,6 +16,7 @@ const EXAMPLES = {
   'components/alert-drawer': AlertDrawerBasic,
   'components/button': ButtonBasic,
   'components/code-block': CodeBlockBasic,
+  'components/command-palette': CommandPaletteBasic,
   'components/dialog': DialogBasic,
   'components/drawer': DrawerBasic,
   'decorations/dot-pattern': DotPatternBasic,

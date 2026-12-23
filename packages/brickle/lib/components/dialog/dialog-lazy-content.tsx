@@ -3,6 +3,10 @@
 import { type ReactNode, Suspense, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 
+function waitForPendingClick() {
+  return new Promise((resolve) => setTimeout(resolve))
+}
+
 interface DialogLazyContentProps {
   dialogId: string
   defaultMounted: boolean | undefined
@@ -25,6 +29,7 @@ function DialogLazyContent({
         setIsMounted(true)
         return
       }
+      await waitForPendingClick()
       await Promise.allSettled(
         dialog.getAnimations().map((animation) => animation.finished)
       )

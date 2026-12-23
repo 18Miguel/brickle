@@ -12,6 +12,13 @@ function mockAnimations(dialog: HTMLDialogElement) {
   }
 }
 
+function closeDialog(dialog: HTMLDialogElement) {
+  return act(async () => {
+    dialog.removeAttribute('open')
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  })
+}
+
 describe.each([
   ['Dialog', Dialog],
   ['Drawer', Drawer]
@@ -53,7 +60,7 @@ describe.each([
     const closing = Promise.withResolvers<Animation>()
     setAnimations([closing.promise])
 
-    await act(async () => dialog.removeAttribute('open'))
+    await closeDialog(dialog)
     expect(content()).toBeInTheDocument()
 
     await act(async () => closing.reject(new Error('Transition cancelled')))
@@ -65,7 +72,7 @@ describe.each([
     const closing = Promise.withResolvers<Animation>()
     setAnimations([closing.promise])
 
-    await act(async () => dialog.removeAttribute('open'))
+    await closeDialog(dialog)
     await act(async () => dialog.setAttribute('open', ''))
     await act(async () => closing.reject(new Error('Transition cancelled')))
 

@@ -24,6 +24,10 @@
       "source": "./lib/components/code-block/index.ts",
       "default": "./dist/components/code-block/index.js"
     },
+    "./command-palette": {
+      "source": "./lib/components/command-palette/index.ts",
+      "default": "./dist/components/command-palette/index.js"
+    },
     "./dialog": {
       "source": "./lib/components/dialog/index.ts",
       "default": "./dist/components/dialog/index.js"
