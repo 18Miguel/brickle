@@ -63,7 +63,7 @@ jobs:
             echo "@brickle/react@$VERSION is already on npm"
             exit 0
           fi
-          if ! npm stage publish --access public 2>&1 | tee "$RUNNER_TEMP/stage.log"; then
+          if ! npm stage publish "$RUNNER_TEMP"/brickle-react-*.tgz --access public 2>&1 | tee "$RUNNER_TEMP/stage.log"; then
             if grep -qiE 'EPUBLISHCONFLICT|previously published|already (been )?staged|cannot publish over' "$RUNNER_TEMP/stage.log"; then
               echo "@brickle/react@$VERSION is already staged"
             else
