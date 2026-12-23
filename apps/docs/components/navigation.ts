@@ -27,7 +27,11 @@ const NAVIGATION: NavigationSection[] = [
       { title: 'Command Palette', href: '/docs/components/command-palette' },
       { title: 'Dialog', href: '/docs/components/dialog' },
       { title: 'Drawer', href: '/docs/components/drawer' },
-      { title: 'Alert Drawer', href: '/docs/components/alert-drawer' }
+      { title: 'Alert Drawer', href: '/docs/components/alert-drawer' },
+      {
+        title: 'Responsive Dialog',
+        href: '/docs/components/responsive-dialog'
+      }
     ]
   },
   {

@@ -44,6 +44,10 @@
       "source": "./lib/components/reeded-glass/index.ts",
       "default": "./dist/components/reeded-glass/index.js"
     },
+    "./responsive-dialog": {
+      "source": "./lib/components/responsive-dialog/index.ts",
+      "default": "./dist/components/responsive-dialog/index.js"
+    },
     "./use-media-query": {
       "source": "./lib/hooks/use-media-query/index.ts",
       "default": "./dist/hooks/use-media-query/index.js"

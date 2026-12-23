@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { Drawer } from '@lib/components/drawer'
+import { ResponsiveDialog } from '@lib/components/responsive-dialog'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
@@ -19,7 +20,8 @@ describe('Dialog SSR', () => {
 
 describe.each([
   ['Dialog', Dialog],
-  ['Drawer', Drawer]
+  ['Drawer', Drawer],
+  ['ResponsiveDialog', ResponsiveDialog]
 ])('Lazy %s SSR', (_name, Component) => {
   it('leaves its content out of the HTML while closed', () => {
     const html = renderToString(

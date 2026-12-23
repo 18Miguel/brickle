@@ -1,4 +1,5 @@
 import { Drawer } from '@lib/components/drawer'
+import { ResponsiveDialog } from '@lib/components/responsive-dialog'
 import { act, render, screen } from '@testing-library/react'
 import { describe, expect, test } from 'vitest'
 
@@ -21,7 +22,8 @@ function closeDialog(dialog: HTMLDialogElement) {
 
 describe.each([
   ['Dialog', Dialog],
-  ['Drawer', Drawer]
+  ['Drawer', Drawer],
+  ['ResponsiveDialog', ResponsiveDialog]
 ])('Lazy %s', (_name, Component) => {
   function setup(props: { open?: boolean } = {}) {
     const { container } = render(

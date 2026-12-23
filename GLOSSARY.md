@@ -36,6 +36,10 @@ _Avoid_: Part (a Part is a piece of a compound component)
 A Drawer that interrupts the user with something urgent and needs a response, such as confirming a deletion. It is a way of using Drawer, not a component of its own.
 _Avoid_: Alert dialog (that is the ARIA role), confirmation drawer
 
+**Responsive dialog**:
+A modal that is a Drawer on narrow viewports and a Dialog on wider ones. It stays the same element, so what is inside keeps its state when the viewport changes.
+_Avoid_: Adaptive dialog, dialog drawer, sheet
+
 **Command palette**:
 A search input with a list of items it filters, where choosing an item goes to a page or runs an action.
 _Avoid_: Command search, command menu, Command (that is the browser attribute `DrawerTrigger` uses), Combobox (that picks a value for a form)

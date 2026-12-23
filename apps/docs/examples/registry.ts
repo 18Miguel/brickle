@@ -6,6 +6,7 @@ import CodeBlockBasic from './components/code-block'
 import CommandPaletteBasic from './components/command-palette'
 import DialogBasic from './components/dialog'
 import DrawerBasic from './components/drawer'
+import ResponsiveDialogBasic from './components/responsive-dialog'
 import DotPatternBasic from './decorations/dot-pattern'
 import ReededGlassBasic from './decorations/reeded-glass'
 import UseMediaQueryBasic from './hooks/use-media-query'
@@ -19,6 +20,7 @@ const EXAMPLES = {
   'components/command-palette': CommandPaletteBasic,
   'components/dialog': DialogBasic,
   'components/drawer': DrawerBasic,
+  'components/responsive-dialog': ResponsiveDialogBasic,
   'decorations/dot-pattern': DotPatternBasic,
   'decorations/reeded-glass': ReededGlassBasic,
   'hooks/use-media-query': UseMediaQueryBasic,

@@ -1,0 +1,91 @@
+export const metadata = { title: 'Responsive Dialog' }
+
+# Responsive Dialog
+
+A modal that is a bottom [Drawer](/docs/components/drawer) on phones and a centred [Dialog](/docs/components/dialog) on wider screens.
+
+<Example name="components/responsive-dialog" />
+
+## Usage
+
+```tsx
+import {
+  ResponsiveDialog,
+  ResponsiveDialogClose,
+  ResponsiveDialogHandle,
+  ResponsiveDialogTrigger
+} from '@brickle/react/responsive-dialog'
+
+const DIALOG_ID = 'order-bricks'
+
+<ResponsiveDialogTrigger commandfor={DIALOG_ID}>
+  Order bricks
+</ResponsiveDialogTrigger>
+
+<ResponsiveDialog id={DIALOG_ID} aria-labelledby="order-bricks-title">
+  <ResponsiveDialogHandle />
+  <h2 id="order-bricks-title">Order bricks</h2>
+  {/* your content */}
+  <ResponsiveDialogClose commandfor={DIALOG_ID}>Cancel</ResponsiveDialogClose>
+</ResponsiveDialog>
+```
+
+It works in a Server Component. The trigger and the close button point at the dialog through its `id`, as they do in Dialog and Drawer.
+
+## API reference
+
+<ApiReference entry="responsive-dialog" />
+
+## Styling each form
+
+The form changes at **640px** (`40rem`), the width of Tailwind's `sm`: below it is a drawer, and from there up a dialog. Only CSS decides, so no attribute says which form is showing. Use a media query at the same width:
+
+```tsx
+<ResponsiveDialog
+  id="order-bricks"
+  className="max-sm:rounded-t-xl sm:w-96 sm:rounded-xl"
+>
+  …
+</ResponsiveDialog>
+```
+
+The width is fixed. If your project changes `sm`, write `max-[40rem]:` and `min-[40rem]:` instead.
+
+As a drawer it is a flex column up to 94% of the screen's height, so a child with `overflow-y: auto` scrolls below the handle.
+
+## Changing size while open
+
+It is a single `<dialog>`, so rotating a phone or resizing the window keeps what is inside: typed text, scroll position and focus.
+
+## Dragging to close
+
+`ResponsiveDialogHandle` is the only drag surface, and it is hidden from 640px up. Dragging down past 30% of the height, or flicking down, closes the dialog.
+
+## Closing the dialog
+
+`closedby` decides which user actions close it, including the drag:
+
+<Table
+  headings={[
+    'Value',
+    'Click outside',
+    'Escape and back gesture',
+    'Dragging the handle'
+  ]}
+  rows={[
+    ['`"any"`', 'Yes', 'Yes', 'Yes'],
+    ['`"closerequest"`', 'No', 'Yes', 'Yes'],
+    ['`"none"`', 'No', 'No', 'No']
+  ]}
+/>
+
+## Mounting content only when open
+
+Add `lazy` to mount the content only while it is open. It works as it does in [Dialog](/docs/components/dialog#mounting-content-only-when-open).
+
+## Accessibility
+
+- Name it with `aria-labelledby` pointing at its heading, or with `aria-label`.
+- The handle is hidden from assistive technology, so include a `ResponsiveDialogClose` as well.
+- For an urgent confirmation, pass `role="alertdialog"` with `closedby="none"`.
+- The sliding and fading stop when the user prefers reduced motion.

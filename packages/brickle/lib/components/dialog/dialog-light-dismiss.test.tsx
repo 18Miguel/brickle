@@ -1,4 +1,5 @@
 import { Drawer } from '@lib/components/drawer'
+import { ResponsiveDialog } from '@lib/components/responsive-dialog'
 import { fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -8,7 +9,8 @@ type ClosedBy = 'any' | 'closerequest' | 'none'
 
 const COMPONENTS = [
   ['Dialog', Dialog],
-  ['Drawer', Drawer]
+  ['Drawer', Drawer],
+  ['ResponsiveDialog', ResponsiveDialog]
 ] as const
 
 function renderDialog(
