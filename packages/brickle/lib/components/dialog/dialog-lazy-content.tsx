@@ -19,16 +19,26 @@ function DialogLazyContent({
   children
 }: DialogLazyContentProps) {
   const [isMounted, setIsMounted] = useState<boolean>(defaultMounted)
+  const [reopenings, setReopenings] = useState(0)
 
   useEffect(() => {
     const dialog = document.getElementById(dialogId)
     if (!(dialog instanceof HTMLDialogElement)) return undefined
 
+    let isClosing = false
+
+    const mountContent = () => {
+      if (isClosing) setReopenings((count) => count + 1)
+      isClosing = false
+      setIsMounted(true)
+    }
+
     const syncWithDialog = async () => {
       if (dialog.open) {
-        setIsMounted(true)
+        mountContent()
         return
       }
+      isClosing = true
       await waitForPendingClick()
       await Promise.allSettled(
         dialog.getAnimations().map((animation) => animation.finished)
@@ -37,7 +47,7 @@ function DialogLazyContent({
     }
 
     const handleBeforeToggle = (event: ToggleEvent) => {
-      if (event.newState === 'open') flushSync(() => setIsMounted(true))
+      if (event.newState === 'open') flushSync(mountContent)
     }
 
     const observer = new MutationObserver(() => void syncWithDialog())
@@ -51,7 +61,7 @@ function DialogLazyContent({
     }
   }, [dialogId])
 
-  return isMounted ? <Suspense>{children}</Suspense> : null
+  return isMounted ? <Suspense key={reopenings}>{children}</Suspense> : null
 }
 
 export { DialogLazyContent }
