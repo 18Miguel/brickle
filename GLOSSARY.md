@@ -68,6 +68,10 @@ _Avoid_: Effect, background, ornament
 The documentation site's own look: its palette, type, cursor and landing visuals. It belongs to the site, never ships in the package, and never reaches an Example.
 _Avoid_: Theme (a Theme is a component's opt-in stylesheet), docs theme, brand
 
+**Site search**:
+The documentation site's own Command palette, which finds its pages and their sections and runs site actions, such as changing the Color scheme.
+_Avoid_: Command palette on its own (that is the component), docs search, search bar
+
 **Example**:
 A live demo of Brickle rendered in its own isolated document, with its own minimal styles and none of the Site style, so it behaves the way Brickle would in a consumer's app.
 _Avoid_: Demo, preview, playground

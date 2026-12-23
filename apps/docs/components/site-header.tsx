@@ -2,9 +2,10 @@ import { cn } from 'cn'
 import Link from 'next/link'
 
 import { BrickleMark } from './brickle-mark'
+import { ColorSchemeSwitch } from './color-scheme'
 import { MobileNavigationTrigger } from './mobile-navigation'
 import { REPOSITORY_URL } from './navigation'
-import { ThemeSwitch } from './theme'
+import { SiteSearchTrigger } from './site-search'
 
 function SiteHeader({ variant = 'bar' }: { variant?: 'bar' | 'chip' }) {
   const isChip = variant === 'chip'
@@ -20,7 +21,7 @@ function SiteHeader({ variant = 'bar' }: { variant?: 'bar' | 'chip' }) {
     >
       <div
         className={cn(
-          'mx-auto flex h-14 max-w-7xl items-center gap-4',
+          'mx-auto flex h-14 max-w-7xl items-center gap-2 sm:gap-4',
           isChip ? 'pr-2.5 pl-2.5 lg:pl-5' : 'px-4'
         )}
       >
@@ -30,20 +31,21 @@ function SiteHeader({ variant = 'bar' }: { variant?: 'bar' | 'chip' }) {
           <BrickleMark /> Brickle
         </Link>
 
-        <nav className="ml-auto flex items-center gap-1 text-sm">
+        <nav className="ml-auto flex items-center text-sm sm:gap-1">
+          <SiteSearchTrigger />
           <Link
             href="/docs/installation"
-            className="rounded-lg px-3 py-1.5 hover:bg-base-200"
+            className="rounded-lg px-2 py-1.5 hover:bg-base-200 sm:px-3"
           >
             Docs
           </Link>
           <a
             href={REPOSITORY_URL}
-            className="rounded-lg px-3 py-1.5 hover:bg-base-200"
+            className="rounded-lg px-3 py-1.5 hover:bg-base-200 max-sm:hidden"
           >
             GitHub
           </a>
-          <ThemeSwitch />
+          <ColorSchemeSwitch />
         </nav>
       </div>
     </header>

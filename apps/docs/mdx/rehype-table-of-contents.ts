@@ -122,3 +122,4 @@ function rehypeTableOfContents() {
 }
 
 export default rehypeTableOfContents
+export { collectHeadings, type HastRoot, type Heading }

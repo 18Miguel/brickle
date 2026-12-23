@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { MobileNavigation } from '@/components/mobile-navigation'
 import { SiteCursor } from '@/components/site-cursor'
 import { SiteFooter } from '@/components/site-footer'
+import { SiteSearch } from '@/components/site-search'
 import { ThemeScript } from '@/components/theme-script'
 
 import './globals.css'
@@ -43,6 +44,7 @@ function RootLayout({ children }: LayoutProps<'/'>) {
         {children}
         <SiteFooter />
         <MobileNavigation />
+        <SiteSearch />
       </body>
     </html>
   )
