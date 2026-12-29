@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 
@@ -45,6 +46,7 @@ function RootLayout({ children }: LayoutProps<'/'>) {
         <SiteFooter />
         <MobileNavigation />
         <SiteSearch />
+        <Analytics />
       </body>
     </html>
   )
