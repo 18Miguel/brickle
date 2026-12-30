@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "skipUnaffectedProjects": {
+      "ignorePaths": [
+        "CONTRIBUTING.md",
+        "GLOSSARY.md",
+        "README.md",
+        "docs/**",
+        ".github/**",
+        ".changeset/**"
+      ]
+    }
+  }
+}
