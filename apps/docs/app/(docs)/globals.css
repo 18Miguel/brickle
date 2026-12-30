@@ -98,6 +98,13 @@ html[data-theme='dark'] {
     }
   }
 
+  --animate-light: light 600ms ease-out 500ms both;
+  @keyframes light {
+    from {
+      opacity: 0;
+    }
+  }
+
   --animate-surface: surface linear both;
   @keyframes surface {
     from {

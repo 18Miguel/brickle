@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     name: 'docs',
     environment: 'node',
-    include: ['search/**/*.test.{ts,tsx}']
+    include: ['{components,search}/**/*.test.{ts,tsx}']
   }
 })
