@@ -52,6 +52,14 @@ _Avoid_: Toaster, viewport, provider, container
 A search input with a list of items it filters, where choosing an item goes to a page or runs an action.
 _Avoid_: Command search, command menu, Command (that is the browser attribute `DrawerTrigger` uses), Combobox (that picks a value for a form)
 
+**File field**:
+A form field whose value is the files the user has chosen. It only selects them: they leave the page when the form is submitted.
+_Avoid_: File upload, uploader (it never sends anything itself), file picker (that is the browser's own window), dropzone (dropping is only one way in)
+
+**Rejected file**:
+A file the user tried to add to a File field that broke one of its limits, such as the maximum size. It never becomes part of the field's value, so it doesn't make the form invalid.
+_Avoid_: Invalid file, failed file, upload error
+
 **Styling hook**:
 A public data attribute a component sets on its element (such as `data-side` or `data-dragging`) for consumers to style against. Each one is documented with its possible values.
 _Avoid_: State attribute, selector
