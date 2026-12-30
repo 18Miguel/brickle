@@ -1,0 +1,18 @@
+{
+ "#files": {
+  "dialog": "closed 'Abrir'",
+  "log": [],
+  "input": [
+   "a.txt text/plain 2",
+   "b.txt text/plain 3"
+  ]
+ },
+ "#folder-button": {
+  "dialog": "closed 'Selecionar Pasta a Carregar'",
+  "log": [],
+  "input": [
+   "a.txt text/plain 2",
+   "b.txt text/plain 3"
+  ]
+ }
+}

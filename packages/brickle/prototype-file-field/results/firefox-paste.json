@@ -1,0 +1,18 @@
+{
+ "copied": "ok",
+ "paste": {
+  "log": [
+   "consumer onInput [\"a.txt\",\"b.txt\",\"image.png\"]",
+   "consumer onChange [\"a.txt\",\"b.txt\",\"image.png\"]",
+   "pasted [\"image.png\"]"
+  ],
+  "input": [
+   "a.txt text/plain 2",
+   "b.txt text/plain 3",
+   "image.png image/png 104"
+  ]
+ },
+ "focusOutside": {
+  "log": []
+ }
+}

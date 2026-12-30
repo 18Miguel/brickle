@@ -69,8 +69,11 @@ export function App({ mode }) {
     const form = input.current.form
     const onReset = () => setTimeout(() => { sync(); say('after reset', input.current.files) })
     form.addEventListener('reset', onReset)
+    const field = document.getElementById('field')
+    const onDocumentPaste = (e) => { if (field.contains(document.activeElement) || field.contains(e.target)) onPaste(e) }
+    document.addEventListener('paste', onDocumentPaste)
     window.__p = { commit, merge, input: input.current, held: () => held.current }
-    return () => form.removeEventListener('reset', onReset)
+    return () => { form.removeEventListener('reset', onReset); document.removeEventListener('paste', onDocumentPaste) }
   }, [])
 
   const onDrop = async (event) => {
@@ -99,7 +102,7 @@ export function App({ mode }) {
       <h1>PROTOTYPE file field ({mode})</h1>
       <p><a href="/?mode=native">native form</a> · <a href="/?mode=action">React action form</a> · <a href="/?mode=transition">action without reset</a></p>
       <form {...form}>
-        <div id="field" tabIndex={-1} onInputCapture={adopt} onChangeCapture={adopt} onDragOver={(e) => e.preventDefault()} onDrop={onDrop} onPaste={onPaste}>
+        <div id="field" tabIndex={-1} onInputCapture={adopt} onChangeCapture={adopt} onDragOver={(e) => e.preventDefault()} onDrop={onDrop} >
           <p><label htmlFor="files">Files</label></p>
           <input id="files" name="files" type="file" multiple required ref={input}
             onInput={() => say('consumer onInput', input.current.files)}
