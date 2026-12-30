@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm --filter docs... build"
+  "buildCommand": "NEXT_TELEMETRY_DISABLED=1 pnpm --filter docs... build"
 }
