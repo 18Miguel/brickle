@@ -1,0 +1,138 @@
+{
+ "browser": "webkit 27.2",
+ "pick a, then b": {
+  "first": [
+   "consumer onInput [\"a.txt\"]",
+   "consumer onChange [\"a.txt\"]"
+  ],
+  "second": [
+   "consumer onInput [\"a.txt\",\"b.txt\"]",
+   "consumer onChange [\"a.txt\",\"b.txt\"]"
+  ],
+  "input": [
+   "a.txt",
+   "b.txt"
+  ],
+  "valid": true
+ },
+ "pick duplicate a": {
+  "log": [
+   "consumer onInput [\"a.txt\",\"b.txt\"]",
+   "consumer onChange [\"a.txt\",\"b.txt\"]"
+  ],
+  "input": [
+   "a.txt",
+   "b.txt"
+  ]
+ },
+ "empty pick (old-style cancel)": {
+  "log": [
+   "consumer onInput [\"a.txt\",\"b.txt\"]",
+   "consumer onChange [\"a.txt\",\"b.txt\"]"
+  ],
+  "input": [
+   "a.txt",
+   "b.txt"
+  ]
+ },
+ "input text": "screenshot",
+ "FormData via fetch": "{\"filenames\":[\"a.txt\",\"b.txt\"],\"sizes\":[2,3]}",
+ "remove one": {
+  "log": [
+   "consumer onInput [\"a.txt\"]",
+   "consumer onChange [\"a.txt\"]"
+  ],
+  "input": [
+   "a.txt"
+  ]
+ },
+ "remove all": {
+  "log": [
+   "consumer onInput []",
+   "consumer onChange []"
+  ],
+  "input": [],
+  "valid": false
+ },
+ "synthetic drop + paste": {
+  "log": [
+   "entry failed: NotFoundError [\"dropped.txt\"]",
+   "consumer onInput [\"dropped.txt\"]",
+   "consumer onChange [\"dropped.txt\"]",
+   "dropped [\"dropped.txt\"]",
+   "consumer onInput [\"dropped.txt\",\"pasted.png\"]",
+   "consumer onChange [\"dropped.txt\",\"pasted.png\"]",
+   "pasted [\"pasted.png\"]"
+  ],
+  "input": [
+   "dropped.txt",
+   "pasted.png"
+  ]
+ },
+ "reset": {
+  "log": [
+   "after reset []"
+  ],
+  "input": [],
+  "shown": "[]"
+ },
+ "folder picker": {
+  "count": 150,
+  "sample": [
+   "folder/same.txt",
+   "folder/sub/same.txt"
+  ],
+  "sent": [
+   "same.txt",
+   "same.txt"
+  ]
+ },
+ "native submit (navigates)": {
+  "text": "{\"filenames\":[\"a.txt\",\"b.txt\"],\"sizes\":[2,3]}",
+  "afterBack": [
+   "a.txt",
+   "b.txt"
+  ],
+  "shown": "[\"a.txt\",\"b.txt\"]"
+ },
+ "React action": {
+  "result": "validation error; action received [\"a.txt\",\"b.txt\"]",
+  "log": [
+   "after reset []"
+  ],
+  "input": []
+ },
+ "React action without reset": {
+  "result": "validation error; action received [\"a.txt\"]",
+  "input": [
+   "a.txt"
+  ]
+ },
+ "folder with copied files": {
+  "count": 150,
+  "same": [
+   "same.txt:2",
+   "same.txt:3"
+  ],
+  "anyPath": false
+ },
+ "reload": {
+  "input": [],
+  "shown": "[]"
+ },
+ "file identity after writing": {
+  "sameObject": true
+ },
+ "chosen before hydration": {
+  "log": [
+   "hydrated [\"a.txt\"]"
+  ],
+  "afterAdding": [
+   "a.txt",
+   "b.txt"
+  ],
+  "recoverable": []
+ },
+ "no JavaScript": "{\"filenames\":[\"a.txt\",\"b.txt\"],\"sizes\":[2,3]}",
+ "pageErrors": []
+}
