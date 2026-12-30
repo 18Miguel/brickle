@@ -40,6 +40,14 @@ _Avoid_: Alert dialog (that is the ARIA role), confirmation drawer
 A modal that is a Drawer on narrow viewports and a Dialog on wider ones. It stays the same element, so what is inside keeps its state when the viewport changes.
 _Avoid_: Adaptive dialog, dialog drawer, sheet
 
+**Toast**:
+A brief message about something that just happened, such as a saved change. It never needs a response, though it can offer one action, such as Undo.
+_Avoid_: Notification, snackbar, alert (something that needs a response is an Alert drawer)
+
+**Toast region**:
+The labelled place on the page where every Toast appears. It holds the markup that all of them share.
+_Avoid_: Toaster, viewport, provider, container
+
 **Command palette**:
 A search input with a list of items it filters, where choosing an item goes to a page or runs an action.
 _Avoid_: Command search, command menu, Command (that is the browser attribute `DrawerTrigger` uses), Combobox (that picks a value for a form)
